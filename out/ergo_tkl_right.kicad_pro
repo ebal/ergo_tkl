@@ -1,0 +1,259 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.05,
+        "copper_line_width": 0.2,
+        "silk_line_width": 0.15
+      },
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.127,
+        "min_connection": 0.127,
+        "min_copper_edge_clearance": 0.3,
+        "min_via_diameter": 0.5,
+        "min_via_annular_width": 0.1,
+        "min_through_hole_diameter": 0.3,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.6,
+        "min_text_thickness": 0.08,
+        "solder_mask_to_copper_clearance": 0.0,
+        "allow_blind_buried_vias": false,
+        "allow_microvias": false
+      },
+      "rule_severities": {
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "ignore"
+      },
+      "track_widths": [
+        0.0,
+        0.127,
+        0.15,
+        0.2,
+        0.25,
+        0.4,
+        0.6
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.8,
+          "drill": 0.4
+        }
+      ],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ]
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Power",
+        "clearance": 0.15,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "USB",
+        "clearance": 0.15,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.25,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Chip",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "LINK_VBUS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+1V1"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DP"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DM"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DP_C"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DM_C"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "BOOTSEL"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "CC1"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "CC2"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "I2C_SCL"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "I2C_SDA"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "L_DRV_REXT"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "QSPI_SCLK"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "QSPI_SD0"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "QSPI_SD1"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "QSPI_SD2"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "QSPI_SD3"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "QSPI_SS"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "RUN"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "R_DRV_REXT"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "SWCLK"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "SWDIO"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "XIN"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "XOUT"
+      },
+      {
+        "netclass": "Chip",
+        "pattern": "XOUT_X"
+      }
+    ],
+    "meta": {
+      "version": 3
+    }
+  },
+  "meta": {
+    "filename": "ergo_tkl_right.kicad_pro",
+    "version": 1
+  }
+}
