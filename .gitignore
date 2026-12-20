@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+# KiCad backups and lock files
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+
+# Freerouting round trip (route_board.py): generated DSN/SES files
+out/route/
+# kicad-cli DRC reports (README: kicad-cli pcb drc -o out/drc_*.rpt)
+out/drc_*.rpt
+# Gerber and drill zips for JLCPCB, exported from the _final boards
+out/fab/

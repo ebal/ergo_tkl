@@ -1,0 +1,7 @@
+# Binary artifacts: never diff or merge them as text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.stl binary
+*.step binary

@@ -1,0 +1,32 @@
+Ergo TKL
+Copyright (c) 2026 Evaggelos Balaskas
+
+Each part of this repository has its own licence. The full texts are in the
+LICENSES/ folder.
+
+Hardware: CERN-OHL-S-2.0
+  out/ (boards, parts lists, case, plates, paper mockup) and lib/lcsc.csv
+
+  This source describes Open Hardware and is licensed under the
+  CERN-OHL-S v2. You may redistribute and modify this source and make
+  products using it under the terms of the CERN-OHL-S v2
+  (https://ohwr.org/cern_ohl_s_v2.txt). This source is distributed WITHOUT
+  ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY
+  QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2
+  for applicable conditions.
+
+Software: GPL-2.0-or-later
+  firmware/, scripts/, Makefile, .gitea/ and every file not named here
+
+  This program is free software; you can redistribute it and/or modify it
+  under the terms of the GNU General Public License as published by the Free
+  Software Foundation; either version 2 of the License, or (at your option)
+  any later version. It is distributed WITHOUT ANY WARRANTY; without even the
+  implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Guides and pictures: CC-BY-SA-4.0
+  README.md, CLAUDE.md, docs/ and firmware/ergo_tkl/readme.md
+
+KiCad footprints: CC-BY-SA-4.0 with the KiCad libraries exception
+  lib/footprints/ (from the KiCad project, not covered by the copyright above;
+  see lib/footprints/SOURCE.md)
