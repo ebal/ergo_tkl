@@ -1,7 +1,7 @@
 match,lcsc,mpn,manufacturer,note
 1uF,C52923,CL05A105KA5NQNC,Samsung Electro-Mechanics,25V X5R 0402
 100nF,C1525,CL05B104KO5NNNC,Samsung Electro-Mechanics,16V X7R 0402
-15pF,C1548,0402CG150J500NT,FH,50V C0G 0402; load caps for the 10 pF ABM8-272-T3
+15pF,C1548,0402CG150J500NT,FH,50V C0G 0402; load caps of the 12 MHz ABM8-272-T3 (10 pF CL): two 15 pF in series give 7.5 pF plus stray capacitance ~= 10 pF
 22uF,C45783,CL21A226MAQNNNE,Samsung Electro-Mechanics,25V X5R 0805
 470nF,C47339,CL05A474KP5NNNC,Samsung Electro-Mechanics,10V X5R 0402; alternative C89142 (Taiyo Yuden LMK105BJ474KV-F)
 5.1k,C25905,0402WGF5101TCE,UNI-ROYAL,1% 0402

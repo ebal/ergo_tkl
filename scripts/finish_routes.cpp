@@ -43,6 +43,7 @@ static double X0, Y0; static int NX, NY;
 static vector<float> hist;                       // price of contested cells
 static double soft_price = 2;
 
+static int bit_count(int m) { int c = 0; while (m) { m &= m - 1; c++; } return c; }   // portable popcount
 static double dps(P2 p, P2 a, P2 b) {
     double dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy, t = L > 0 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / L : 0;
     t = max(0.0, min(1.0, t)); return hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
@@ -158,7 +159,7 @@ static void prune(int net) {                      // drop dead ends, piece by pi
             int m = nets[net].plane ? 8 : 0;
             for (int i : T) if (trk[i].alive && tv(trk[i], v)) m |= 1 << trk[i].layer;
             for (auto &p : pads) if (p.net == net && dpr(v.c, p) < 0) m |= p.mask;
-            if (__builtin_popcount(m) < 2) { v.alive = false; if (clusters(net).size() > n0) v.alive = true; else again = true; } }
+            if (bit_count(m) < 2) { v.alive = false; if (clusters(net).size() > n0) v.alive = true; else again = true; } }
     }
 }
 

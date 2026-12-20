@@ -69,7 +69,8 @@ static bool mcp_init(void) {
     // GPA7 and GPB7 are output-only on current MCP23017 silicon: keep them outputs.
     return mcp_write(MCP_IODIRA, LEFT_COL_MASK)     // GPA0-6 inputs, GPA7 output
            && mcp_write(MCP_GPPUA, LEFT_COL_MASK)   // pull-ups on the columns
-           && mcp_write(MCP_OLATA, 0x00)            //
+           && mcp_write(MCP_OLATA, 0x80)            // GPA7 (output-only pin) high while idle;
+                                                    // GPB7 is high too (OLATB_ALL_ROWS below)
            && mcp_write(MCP_OLATB, OLATB_ALL_ROWS)  // latch before the pins become outputs
            && mcp_write(MCP_IODIRB, 0x00);          // GPB0-7 outputs
 }

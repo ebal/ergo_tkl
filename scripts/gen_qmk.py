@@ -45,7 +45,7 @@ for k in keys:
 # visual order: matrix row band (physical row), half, then left to right
 keys.sort(key=lambda k: (int(k["row"]), k["half"] != "L", k["mcol"]))
 
-def r3(v): return round(v, 3)
+def r3(v): return round(v, 3) + 0.0   # +0.0 turns -0.0 into 0.0: json would write "-0.0" otherwise
 layout = []
 for k in keys:
     e = {"label": k["label"], "matrix": [k["mrow"], k["mcol"]],
