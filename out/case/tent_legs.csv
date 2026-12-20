@@ -1,0 +1,37 @@
+tent_deg,half,dots,foot,leg_mm,screw,counterbore_mm
+6,left,1,outer back,8.0,M6 x 12 ISO 7380,6.0
+6,left,2,outer front,8.0,M6 x 12 ISO 7380,6.0
+6,left,3,inner back,22.7,M6 x 25 ISO 7380,7.7
+6,left,4,inner front,24.2,M6 x 25 ISO 7380,9.2
+6,left,5,palm rest 1,10.5,M6 x 16 ISO 7380,4.5
+6,left,6,palm rest 2,22.0,M6 x 25 ISO 7380,7.0
+6,right,1,outer back,8.0,M6 x 12 ISO 7380,6.0
+6,right,2,outer front,8.0,M6 x 12 ISO 7380,6.0
+6,right,3,inner back,28.7,M6 x 30 ISO 7380,8.7
+6,right,4,inner front,27.2,M6 x 30 ISO 7380,7.2
+6,right,5,palm rest 1,10.5,M6 x 16 ISO 7380,4.5
+6,right,6,palm rest 2,25.0,M6 x 30 ISO 7380,5.0
+8,left,1,outer back,8.0,M6 x 12 ISO 7380,6.0
+8,left,2,outer front,8.0,M6 x 12 ISO 7380,6.0
+8,left,3,inner back,27.7,M6 x 30 ISO 7380,7.7
+8,left,4,inner front,29.7,M6 x 35 ISO 7380,4.7
+8,left,5,palm rest 1,11.4,M6 x 16 ISO 7380,5.4
+8,left,6,palm rest 2,26.7,M6 x 30 ISO 7380,6.7
+8,right,1,outer back,8.0,M6 x 12 ISO 7380,6.0
+8,right,2,outer front,8.0,M6 x 12 ISO 7380,6.0
+8,right,3,inner back,35.7,M6 x 40 ISO 7380,5.7
+8,right,4,inner front,33.7,M6 x 35 ISO 7380,8.7
+8,right,5,palm rest 1,11.4,M6 x 16 ISO 7380,5.4
+8,right,6,palm rest 2,30.7,M6 x 35 ISO 7380,5.7
+10,left,1,outer back,8.0,M6 x 12 ISO 7380,6.0
+10,left,2,outer front,8.0,M6 x 12 ISO 7380,6.0
+10,left,3,inner back,32.7,M6 x 35 ISO 7380,7.7
+10,left,4,inner front,35.2,M6 x 40 ISO 7380,5.2
+10,left,5,palm rest 1,12.2,M6 x 16 ISO 7380,6.2
+10,left,6,palm rest 2,31.5,M6 x 35 ISO 7380,6.5
+10,right,1,outer back,8.0,M6 x 12 ISO 7380,6.0
+10,right,2,outer front,8.0,M6 x 12 ISO 7380,6.0
+10,right,3,inner back,42.8,M6 x 45 ISO 7380,7.8
+10,right,4,inner front,40.2,M6 x 45 ISO 7380,5.2
+10,right,5,palm rest 1,12.2,M6 x 16 ISO 7380,6.2
+10,right,6,palm rest 2,36.5,M6 x 40 ISO 7380,6.5
