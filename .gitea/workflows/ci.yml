@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        # make ci only needs matplotlib (the gen_kicad.py preview); the boards,
+        # firmware and smoke test are stdlib, and reportlab/cadquery are used
+        # by scripts this workflow never runs. Keep the pin in sync with
+        # requirements.txt. The case workflow installs the full list.
+        run: |
+          python -m pip install --upgrade pip
+          pip install matplotlib==3.11.2
+
+      - name: Run smoke test
+        run: make ci
+
+      # make ci regenerates the boards, BOM, JLC files and firmware sources
+      # that are committed: they must match the generators. Preview PNGs are
+      # left out (matplotlib writes its version and font rendering into them).
+      - name: Check generated files are committed
+        run: |
+          if ! git diff --exit-code --stat -- . ':(exclude)*.png'; then
+            echo "Generated files differ from the commit: run make test and commit the result" >&2
+            git diff -- . ':(exclude)*.png' | head -200
+            exit 1
+          fi
+          untracked=$(git ls-files --others --exclude-standard -- out firmware)
+          if [ -n "$untracked" ]; then
+            echo "Generated files not committed:" >&2
+            echo "$untracked" >&2
+            exit 1
+          fi
