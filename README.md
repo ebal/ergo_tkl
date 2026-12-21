@@ -29,9 +29,8 @@ from it.
 
 ### Concept image
 
-This picture shows the idea, not a finished keyboard: none has been built yet, and
-details differ from the design files: the angle, the bottom row, the right Shift and the
-position of the arrows are from an earlier version.
+A render of the design files, seen from above: the halves apart at 11° each, joined by
+the link cable. It shows the idea, not a finished keyboard: none has been built yet.
 
 ![Concept image: the two halves apart on a desk, joined by the link cable](docs/images/split_keyboard_v7.jpeg)
 
