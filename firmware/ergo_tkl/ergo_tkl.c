@@ -82,14 +82,14 @@ const is31fl3733_led_t PROGMEM g_is31fl3733_leds[IS31FL3733_LED_COUNT] = {
     {1, SW5_CS12}, // 71 SW75 ,
     {1, SW5_CS10}, // 72 SW76 .
     {1, SW5_CS8}, // 73 SW77 /
-    {1, SW5_CS6}, // 74 SW78 Shift
-    {1, SW5_CS3}, // 75 SW85 Up
+    {1, SW5_CS3}, // 74 SW78 Shift
+    {1, SW5_CS1}, // 75 SW85 Up
     {0, SW6_CS12}, // 76 SW36 Ctrl
     {0, SW6_CS10}, // 77 SW37 Fn
     {0, SW6_CS8}, // 78 SW38 Alt
-    {0, SW6_CS3}, // 79 SW39 Win
+    {0, SW6_CS6}, // 79 SW39 Win
     {0, SW6_CS1}, // 80 SW40 Space
-    {1, SW6_CS14}, // 81 SW79 Space
+    {1, SW6_CS13}, // 81 SW79 Space
     {1, SW6_CS12}, // 82 SW80 Menu
     {1, SW6_CS10}, // 83 SW81 Alt
     {1, SW6_CS8}, // 84 SW82 Ctrl

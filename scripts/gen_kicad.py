@@ -112,6 +112,9 @@ LED_PADS = [("1", -round((_led_in + _led_out) / 2, 3)), ("2", round((_led_in + _
 # Matrix diode 1N4148W (SOD-123) on the back, south of the LED.
 # COL2ROW: column -> switch pad 1, switch pad 2 -> diode A, diode K -> row.
 DIODE_AT = (0.0, 7.4)
+# PCB-mount (screw-in) stabilisers: free radius on the back round each hole, for the
+# screw head and washer (small hole) and the housing clips (large hole)
+STAB_KEEP = {3.05: 3.0, 4.0: 2.6}
 DIODE_SIDE = 3.0              # keys above a step of the inner edge: diode moved this far from the step
 DIODE_PADS = [("1", -1.65), ("2", 1.65)]  # 1 = K, 2 = A
 DIODE_PAD_SIZE = (0.9, 1.2)
@@ -135,13 +138,13 @@ def inside_outline(court, g, margin):
     """Convex polygon court at least margin inside the board outline of half g."""
     o = OUTLINE[g]
     if any(edge_dist(p, o) < margin for p in court): return False
-    # an outline corner (foot cut-off, step) may poke into the side of court
+    # an outline corner (corner cut-off, step) may poke into the side of court
     def away(p): return -edge_dist(p, court) >= margin
     return all(away(p) for p in o)
 
 def diode_at(k):
     """Diode position in the switch frame: moved sideways where a step of the inner
-    board edge runs just in front of the key (6, H and B)."""
+    board edge runs just in front of the key."""
     for dx in (0.0, -DIODE_SIDE, DIODE_SIDE):
         pts = [place(k, (DIODE_AT[0] + dx + sx * 2.1, DIODE_AT[1] + sy * 0.6)) for sx in (-1, 1) for sy in (-1, 1)]
         if all(edge_dist(p, OUTLINE[k["g"]]) >= 0.5 for p in pts): return (DIODE_AT[0] + dx, DIODE_AT[1])
@@ -159,10 +162,9 @@ def holes(k):
     out = [(*sw_xy(x, y), d) for x, y, d in MX_HOLES]
     dx = stab_dx(k["w"])
     if dx:
-        # plate-mount stabilisers do not use the small holes: one that would break out of
-        # the inner board edge (right Space, next to the step below B) is left out
-        out += [(sx, y, d) for sx in (-dx, dx) for y, d in STAB_HOLES
-                if d == 4.0 or edge_dist(place(k, sw_xy(sx, y)), OUTLINE[k["g"]]) >= d / 2 + 0.5]
+        out += [(sx, y, d) for sx in (-dx, dx) for y, d in STAB_HOLES]
+        for x, y, d in out[len(MX_HOLES):]:                          # room for the screw head on the board
+            assert edge_dist(place(k, sw_xy(x, y)), OUTLINE[k["g"]]) >= STAB_KEEP[d], f"stabiliser hole of {k['ref']} too near the edge"
     return out
 
 def ref_at(k):
@@ -367,7 +369,8 @@ def key_keepouts(k):
     hw, hh = LED_HOLE
     polys.append([place(k, p) for p in rect(LED_AT[0] - hw/2, LED_AT[1] - hh/2, LED_AT[0] + hw/2, LED_AT[1] + hh/2)])
     for x, y, d in holes(k):                                         # holes() already applied SWITCH_FLIP
-        polys.append([to_key(k, *p) for p in rect(x - d/2, y - d/2, x + d/2, y + d/2)])
+        r = STAB_KEEP.get(d, d/2)
+        polys.append([to_key(k, *p) for p in rect(x - r, y - r, x + r, y + r)])
     return polys
 
 def separated(A, B, gap):

@@ -1,7 +1,7 @@
 # Ergo TKL
 
 A split, Natural-style 88-key keyboard: two halves joined by a short cable, which
-stand apart in a V (about 17° each) or snap together with magnets, per-key single-colour LEDs, hot-swap sockets.
+stand apart in a V (11° each) or snap together with magnets, per-key single-colour LEDs, hot-swap sockets.
 
 * Keyboard Maintainer: ebal
 * Hardware Supported: Ergo TKL PCB (RP2040, MCP23017 on the left half, two IS31FL3733)

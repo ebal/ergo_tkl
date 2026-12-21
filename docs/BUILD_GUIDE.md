@@ -41,7 +41,7 @@ halves**. Each half is turned outwards a little, like a wide letter V, so your
 wrists stay straight. Each half can also be **tilted up** in the middle
 ("tenting"), so your hands rest more like they do when you shake hands. If you
 need a normal keyboard, push the halves together: their edges fit like puzzle
-pieces and magnets hold them. Every
+pieces, and magnets hold them. Every
 key has its own small white light under it, so you can see the keys at night.
 
 ### The specs that matter
@@ -50,15 +50,15 @@ key has its own small white light under it, so you can see the keys at night.
 | --- | --- |
 | Keys | 88, normal QWERTY layout, no number pad, two Space keys, one Fn key |
 | Halves | 2, joined by one short USB-C cable; magnets hold them together when you want one piece |
-| Angle | 17° per half, 34° in total, in the standard position |
-| Tilt (tenting) | Your choice, about 6° to 10°, with printed legs |
+| Angle | 11° per half, 22° in total, in the standard position |
+| Tilt (tenting) | Your choice, 6°, 8° or 10°, with printed wedges that snap on with magnets |
 | Switches | Cherry MX RGB Brown (quiet, with a small bump you can feel) |
 | Swapping switches | Yes, no soldering: switches just pull out and push in |
 | Light | One white light per key, brightness adjustable |
 | Connection to computer | USB-C cable, on the right half |
 | Software | QMK / Vial: you can change what every key does, without programming |
 | Case | 3D printed, one per half, with cushioned palm rests |
-| Size | Left case 176 × 151 mm, right case 209 × 151 mm |
+| Size | Left case 176 × 151 mm, right case 230 × 151 mm |
 
 ### Words you will see
 
@@ -115,33 +115,17 @@ curious.
 | # | What | How many | Notes |
 | --- | --- | --- | --- |
 | 1 | Cherry MX RGB Brown switches | 88 (buy 90, spares) | "RGB" means the clear housing that lets the light through. Other MX-style switches with a clear top also work. |
-| 2 | Keycaps, Cherry or OEM profile | 1 set of 88 | See "Keycap sizes" below. **Check the set has two 2U Space keys and a 1.75U right Shift.** A "split" or "ergo" keycap kit helps. Shine-through keycaps let the light show through the letters. |
-| 3 | **Plate-mount** stabilisers, Cherry style, 2U | 5 | For Backspace, Enter, left Shift and both Space keys. Not the screw-in (PCB-mount) kind: one of its holes is missing on the right board. |
+| 2 | Keycaps, Cherry or OEM profile | 1 set of 88 | See "Keycap sizes" below. A normal TKL set fits, plus **two Space keys: 2.25U and 2.75U**. "Alice" or "split space" kits have these two. Shine-through keycaps let the light show through the letters. |
+| 3 | Stabilisers, Cherry style, 2U size | 6 | For Backspace, Enter, both Shifts and both Space keys. Either kind fits: plate-mount (easier) or screw-in (PCB-mount, firmer). |
 | 4 | Plates, 1.5 mm thick | 2 (left and right) | Laser-cut from the files `out/case/plate_left.dxf` and `plate_right.dxf`. Aluminium or steel from any laser-cutting service. |
-| 5 | M2 heat-set inserts (4 mm long) + M2 × 5 mm screws | 15 of each | Hold the plates. |
+| 5 | M2 heat-set inserts (4 mm long) + M2 × 5 mm screws | 16 of each | Hold the plates. |
 | 6 | M3 heat-set inserts + M3 × 6 mm button-head screws | 4 of each | Hold the palm rests. |
-| 7 | M6 heat-set inserts (8 mm wide, 12.7 mm long) | 12 | For the feet. |
-| 8 | M6 button-head screws (ISO 7380), 12 to 45 mm | 12 | Hold the tilt legs. **Choose your tilt first** (Part 4): the lengths depend on it, see the table below. |
-| 9 | Short USB-C to USB-C cable | 1 | Joins the two halves. A cheap USB 2.0 cable is fine. Shorter is better; 1 m at most. |
-| 10 | USB-C cable to your computer | 1 | Whatever fits your computer. |
-| 11 | Small stick-on rubber feet | 20 | 8 under the cases for flat use, 12 under the legs if they slide. |
-| 12 | Round magnets, 6 mm wide, 2 mm thick (neodymium) | 6 | Hold the halves together. |
-| 13 | Gel or foam wrist cushion, about 6 to 10 mm thick, that you can cut | 2 pieces: 131 × 69 mm and 160 × 69 mm | Glued into the palm rests. Optional. |
-| 14 | Super glue | 1 | For the magnets. |
-
-M6 screws for the whole keyboard, by tilt angle:
-
-| Screw | 6° | 8° | 10° |
-| --- | --- | --- | --- |
-| M6 × 12 mm | 4 | 4 | 4 |
-| M6 × 16 mm | 2 | 2 | 2 |
-| M6 × 25 mm | 3 | – | – |
-| M6 × 30 mm | 3 | 2 | – |
-| M6 × 35 mm | – | 3 | 2 |
-| M6 × 40 mm | – | 1 | 2 |
-| M6 × 45 mm | – | – | 2 |
-
-`out/case/tent_legs.csv` says which screw goes in which leg.
+| 7 | Short USB-C to USB-C cable | 1 | Joins the two halves. A cheap USB 2.0 cable is fine. Shorter is better; 1 m at most. |
+| 8 | USB-C cable to your computer | 1 | Whatever fits your computer. |
+| 9 | Thin stick-on rubber feet | 20 | 8 under the cases and palm rests, 12 under the wedges. |
+| 10 | Round magnets, 6 mm wide, 2 mm thick (neodymium) | 30 (buy a few spares) | 6 hold the halves together, 12 sit under the cases and palm rests, 12 in one pair of wedges. Add 12 for every extra tilt angle you print. |
+| 11 | Gel or foam wrist cushion, about 6 to 10 mm thick, that you can cut | 2 pieces: 131 × 69 mm and 180 × 69 mm | Glued into the palm rests. Optional. |
+| 12 | Super glue | 1 | For the magnets. |
 
 ### Keycap sizes
 
@@ -149,21 +133,23 @@ Most keys are 1U (one normal key wide). These are the wider ones:
 
 | Size | Keys |
 | --- | --- |
-| 1.25U | left Ctrl, left Alt, Win, right Alt, right Ctrl |
+| 1.25U | left Ctrl, Fn, left Alt, Win, Menu, right Alt, right Ctrl |
 | 1.5U | Tab, Backslash |
-| 1.75U | Caps Lock, right Shift |
-| 2U | Backspace, Space (two of them) |
-| 2.25U | Enter, left Shift |
+| 1.75U | Caps Lock |
+| 2U | Backspace |
+| 2.25U | Enter, left Shift, left Space |
+| 2.75U | right Shift, right Space |
 
-Fn and Menu are 1U. There is no long space bar.
+Everything except the two Space keys is in a normal TKL keycap set. The set has no key
+that says Fn? Use its second Win key there.
 
 ### C. Tools
 
 | Tool | Why |
 | --- | --- |
 | Soldering iron with a cone tip | To press in the heat-set inserts (no soldering of electronics needed if the factory assembles everything) |
-| 3D printer with a bed of at least 220 × 220 mm, or a print service | For the cases, palm rests and legs |
-| Small screwdrivers (hex keys for M2, M3, M6) | Screws |
+| 3D printer with a bed of at least 256 × 256 mm, or a print service | For the cases, palm rests and wedges |
+| Small screwdrivers (hex keys for M2, M3) | Screws |
 | Switch puller and keycap puller | Usually come with the switches and keycaps |
 | Tweezers, a pin or paper clip | To press the tiny reset button through its hole |
 | A computer with internet | To put the software on the keyboard |
@@ -199,12 +185,12 @@ You can do this today, but the case has not been test-printed yet. Print
 
 1. [ ] Try a few angles with books or wedges under the inner edges. Most
    people like between 6° and 10°.
-2. [ ] Print the tilt legs for that angle, for example
-   `tent_legs_left_8deg.stl` and `tent_legs_right_8deg.stl`. They come for 6°,
-   8° and 10°. Print them standing on their slanted bottom, no supports.
-3. [ ] Each leg has small dots on top: 1 dot = outer back, 2 = outer front,
-   3 = inner back, 4 = inner front, 5 and 6 = under the palm rest. Keep them
-   in labelled bags.
+2. [ ] Print the two wedges for that angle, for example
+   `tent_wedge_left_8deg.stl` and `tent_wedge_right_8deg.stl`. They come for 6°,
+   8° and 10°. Print them as they are in the file, no supports.
+3. [ ] Small dots on the back of the frame tell you the angle: 1 dot = 6°, 2 dots = 8°,
+   3 dots = 10°.
+4. [ ] Want to switch between angles? Print more pairs. Changing takes seconds.
 
 ---
 
@@ -287,32 +273,39 @@ open a window, and keep it away from cables and children.
 2. [ ] Put an insert on its hole, narrow end down.
 3. [ ] Press it in slowly and straight with the iron tip. Let the iron do the
    work. Stop when the top is level with the plastic.
-4. [ ] Count: M2 on the top of the walls (7 left, 8 right), M3 in the two holes under the
+4. [ ] Count: M2 on the top of the walls (7 left, 9 right), M3 in the two holes under the
    front wall of each case (not in the palm rest: its tongues only have holes
-   for the screws), M6 at the four corners of each case and two on each palm
-   rest.
+   for the screws).
 5. [ ] Let it cool for 5 minutes before touching.
 
 ### 6.2 Magnets
 
-Each case has three round pockets in its stepped inner wall. The magnets must
-pull the halves together, not push them apart, so work slowly here.
+Magnets go in three places: three in the stepped inner wall of each case, six under each
+half (four under the case corners, two under the palm rest), and six in the top of each
+wedge. They must pull, not push, so work slowly here.
 
 Safety: these magnets are small and strong. Keep them away from children and
 pets: swallowed magnets are an emergency.
 
-1. [ ] Stack all 6 magnets into one little tower. Mark the top of the top
+1. [ ] Stack all the magnets into one little tower. Mark the top of the top
    magnet with a pen. Slide it off, mark the next one the same way, and so on.
    Now every magnet has its mark on the same side.
-2. [ ] **Left case:** glue the 3 magnets in with the mark facing **out** (you can
+2. [ ] **Left case, inner wall:** glue 3 magnets in with the mark facing **out** (you can
    see it).
-3. [ ] **Right case:** glue the 3 magnets in with the mark facing **in** (hidden).
-4. [ ] Use one small drop of super glue each. A magnet must not stick out of
-   the wall.
-5. [ ] Let the glue dry for a few hours, then hold the two cases next to each
-   other. They must pull together.
+3. [ ] **Right case, inner wall:** glue 3 magnets in with the mark facing **in** (hidden).
+4. [ ] **Under both cases and both palm rests:** glue the magnets in with the mark
+   facing **out** (you can see it).
+5. [ ] **Top of every wedge:** glue the magnets in with the mark facing **in** (hidden).
+6. [ ] Use one small drop of super glue each. A magnet must not stick out of
+   the plastic.
+7. [ ] Let the glue dry for a few hours, then try it: the two cases must pull together,
+   and each case must pull onto its wedge.
 
 ### 6.3 Board into the case
+
+Do you have **screw-in** stabilisers? Put them on the board first: each one sits on the
+side without parts, its wire towards you, and its two screws go in from the other side,
+with the small washers that came with them. Then skip step 1 of 6.4.
 
 1. [ ] Hold the board with the keys side up (the side with the many round
    holes and no parts).
@@ -322,7 +315,7 @@ pets: swallowed magnets are an emergency.
 ### 6.4 Stabilisers and plate
 
 1. [ ] Clip the stabilisers into the long-key holes of the plate (both Space
-   keys, left Shift, Enter, Backspace). The plate takes them either way round; put all
+   keys, both Shifts, Enter, Backspace). The plate takes them either way round; put all
    the wires on the same side (most people put them towards the bottom).
 2. [ ] Lay the plate on top of the case.
 3. [ ] Screw it down with the M2 screws. Snug, not tight.
@@ -338,22 +331,25 @@ pets: swallowed magnets are an emergency.
    board up from below.
 4. [ ] Repeat for all keys. Do not put keycaps on yet.
 
-### 6.6 Palm rest and legs
+### 6.6 Palm rest and wedges
 
 1. [ ] Slide the palm rest tongues under the front of the case. Screw from
    below with the M3 screws.
-2. [ ] Put each tilt leg on its spot (check the dots), with its small nub in
-   the small hole. Screw it from below with the M6 screw.
-3. [ ] Cut the cushion so it fits inside the raised edge of the palm rest. Glue
+2. [ ] Cut the cushion so it fits inside the raised edge of the palm rest. Glue
    it in with double-sided tape or the glue its maker suggests.
+3. [ ] Stick 4 thin rubber feet under each half: two under the case and two under the palm
+   rest, at least 2 cm away from the edges, so the wedge frame does not touch them.
+4. [ ] Stick 6 thin rubber feet under each wedge, one under each magnet.
+5. [ ] Put each half on its wedge. Two small nubs on the wedge go into two small holes
+   under the case; then the magnets grab. To take it off, lift the case.
 
 ### 6.7 Using it in one piece
 
 The halves only fit together when both lie flat.
 
-1. [ ] Take off all the tilt legs.
-2. [ ] Stick a small rubber foot near each corner, under each case (4 per case).
-3. [ ] Push the two stepped edges together until the magnets grab. The short
+1. [ ] Lift both halves off their wedges.
+2. [ ] Push the two stepped edges together until the magnets grab. Two small cones on the
+   left half go into two holes in the right half and keep both level. The short
    cable stays plugged in and makes a small loop behind the keyboard.
 
 ---
@@ -444,8 +440,7 @@ remembers your choice.
 
 1. [ ] Put the keycaps on. Press them straight down. Long keys: put the cap
    on the stabiliser first, then the middle.
-2. [ ] Stick rubber pads under the legs if it slides.
-3. [ ] Use Vial to change any key you like. The changes are saved in the
+2. [ ] Use Vial to change any key you like. The changes are saved in the
    keyboard, so they work on any computer.
 
 You are done. Enjoy your keyboard.
@@ -463,6 +458,7 @@ You are done. Enjoy your keyboard.
 | One light does not work, the key does | Note which one and report it in an issue. |
 | Lights are too bright or too dim | Hold Fn and press F8 or F9. |
 | The halves push each other away | The magnets of one half are the wrong way round. Take that half's 3 magnets out and turn them over. |
+| A half does not stick to its wedge | Some wedge magnets are the wrong way round: turn them over. Also check that no rubber foot touches the frame. |
 | Alt and Win do each other's job | Hold Fn and press Win (see "Windows or Mac"). |
 | A long key wobbles or sticks | Check its stabiliser is clipped in fully and the wire is in both sides. |
 | The case does not fit the board | Do not file or cut the board. Report it in an issue with a photo. |

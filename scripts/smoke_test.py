@@ -122,6 +122,29 @@ for path, n_keys in zip(args.pcb, (len(left), len(right))):
     else:
         info(f"{os.path.basename(path)}: every LED wired to its SW/CS driver pins" + (", key matrix pins match matrix.c" if half == "R" else ""))
 
+# ---- stabilisers ---------------------------------------------------------------------
+# Every key of 2U to 2.75U has all four Cherry holes, on the generated and the finished boards
+STAB = {(sx * 11.938, y, d) for sx in (-1, 1) for y, d in ((-6.985, 3.05), (8.255, 4.0))}
+wide = {k["ref"] for k in keys if float(k["width_u"]) >= 2}
+if len(wide) != 6 or any(float(k["width_u"]) >= 3 for k in keys):
+    err(f"expected 6 keys of 2U to 2.75U, found {sorted(wide)}")
+for path in args.pcb + args.final:
+    if not os.path.exists(path):
+        continue
+    seen = 0
+    for block in re.split(r"\n\s+\(footprint ", open(path).read())[1:]:
+        ref = re.search(r'(?:fp_text reference|property "Reference") "([^"]+)"', block).group(1)
+        if ref not in wide:
+            continue
+        seen += 1
+        found = {(float(x), float(y), float(d)) for x, y, d in re.findall(
+            r'np_thru_hole circle\s+\(at ([-\d.]+) ([-\d.]+)[^)]*\)\s+\(size [^)]*\)\s+\(drill ([\d.]+)\)', block)}
+        if not STAB <= found:
+            err(f"{os.path.basename(path)}: {ref} lacks stabiliser holes {sorted(STAB - found)}")
+    if seen != sum(k["ref"] in wide for k in (left if "left" in os.path.basename(path) else right)):
+        err(f"{os.path.basename(path)}: {seen} stabilised keys found")
+info(f"all 4 stabiliser holes on each of the {len(wide)} long keys")
+
 # ---- finished boards -------------------------------------------------------------
 # The routed *_final boards are the ones to order and are finished by hand: they must
 # still hold the parts and nets of the generated boards, and each GND zone must have the

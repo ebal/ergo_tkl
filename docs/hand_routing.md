@@ -3,13 +3,15 @@
 How the boards get their tracks, and how to fix or change something by hand.
 
 Both `_final` boards have 0 DRC violations and 0 unconnected
-items at every severity. No hand routing was needed:
+items at every severity. The routing run of 2026-12-20 (layout with the 2.75U right
+Shift and Space):
 
 | Step | Left | Right |
 | --- | --- | --- |
 | Freerouting passes | 3 | 7 |
-| Open after Freerouting | 14 | 20 |
-| Open after `finish_routes` | 0 | 0 |
+| Open after Freerouting | 9 | 12 |
+| Open after `finish_routes` | 0 | 1, then 0 (see below) |
+| GND touch-ups | 3 tracks | 6 tracks, 1 solid pad, 1 fill keep-out |
 | DRC violations | 0 | 0 |
 
 1. `gen_kicad.py` places the parts and lays the locked USB-C pair joins.
@@ -104,23 +106,53 @@ you between the two layers you use most. In Route → Interactive Router
 Settings, **Shove** mode lets a new track push the existing ones aside, which
 helps in the crowded areas near the chips.
 
-## Tracks added by script on the right board
+## Fixes after `finish_routes`
 
-Five short GND tracks follow after `finish_routes`. Two widen a narrow joint next to R2; the
-other three give a ground pad a second connection to the copper pour, as KiCad's
-thermal-relief rule asks:
+### Escape at U4 (right board)
+
+Every run left `R_LED_SW5` open at U4 pin 7: pins 3–8 of the LED driver carry SW2–SW6
+on neighbouring 0.4 mm pins, and the vias of the others closed pin 7 in. The fix copies
+the escape the earlier board had (shifted to the new position of U4): SW3 and SW4 drop to
+In2.Cu through a via right next to their pins, SW5 and SW6 leave on B.Cu at 45°. These
+eight tracks and two vias are locked; `finish_routes` then joined everything else.
+
+| Net | Layer | Path (mm) |
+| --- | --- | --- |
+| R_LED_SW3 | B.Cu | 406.025,170.9 → 406.425,170.9 → 406.575,171.05, via |
+| R_LED_SW4 | B.Cu | 406.025,171.7 → 406.675,171.7 → 406.825,171.55 → 407.225,171.55, via |
+| R_LED_SW5 | B.Cu | 406.025,172.1 → 406.275,172.1 → 407.225,173.05 → 407.225,175.0 |
+| R_LED_SW6 | B.Cu | 406.025,172.5 → 406.175,172.5 → 406.875,173.2 |
+
+### GND touch-ups
+
+DRC asks each GND pad for two spokes into the pour and finds a few necks under 0.127 mm.
+Short GND tracks fix most (`$K` is the KiCad container command from the README):
 
 ```bash
+add="$K python3 scripts/finish_routes.py track out/ergo_tkl_left_final.kicad_pcb GND"
+$add F.Cu 143.65 173.1 143.05 172.5 0.25          # U3 thermal via
+$add B.Cu 187.39 165.4 186.4 165.4 0.25            # C37 pad 2
+$add B.Cu 201.3 230.365 202.5 230.365 0.25         # neck under a via at LED27
+
 add="$K python3 scripts/finish_routes.py track out/ergo_tkl_right_final.kicad_pcb GND"
-$add F.Cu 325.425 173.0 325.975 172.45 0.25        # U1 thermal via
-$add B.Cu 358.603 152.6553 358.603 153.282 0.5     # joint at R2
-$add B.Cu 358.0124 153.1976 358.603 153.1976 0.4   # joint at R2
-$add B.Cu 335.22 167.0 334.3 167.0 0.25            # U7 pad 4
-$add B.Cu 320.787 172.42 320.787 171.6 0.25        # C9 pad 2
+$add B.Cu 325.695 167.0 324.775 167.0 0.25         # U7 pad 4
+$add B.Cu 325.069 167.675 325.695 167.675 0.25     # U7 pad 4, joint to its via
+$add B.Cu 353.59 148.3 353.59 149.4 0.25           # J1 A12/B1
+$add B.Cu 311.39 162.68 310.7 162.68 0.25          # C16 pad 2
+$add B.Cu 313.7 160.26 313.0 160.26 0.25           # SW89 (BOOTSEL) pad 2
+$add B.Cu 400.92 161.42 400.2 161.42 0.25          # C33 pad 2
+$add B.Cu 309.01 146.182 309.01 146.9 0.25         # neck at the GND via of U8
 ```
 
-`$K` is the KiCad container command from the README. A new routing run needs its own set:
-run DRC and look at what it reports.
+Two more on the right board, in pcbnew:
+
+- **U1 exposed pad (57):** its pin ring leaves no room for a second spoke on B.Cu. Its
+  zone connection is set to **Solid** (pad properties → Connection to Zones). It is
+  reflow-soldered, so the missing thermal relief does no harm.
+- **In1.GND sliver** between two via clearances above U1: a rule area on In1.Cu only,
+  copper fill not allowed, from (317.85, 165.2) to (318.25, 166.4).
+
+A new routing run needs its own set: run DRC and look at what it reports.
 
 ## Good to know
 

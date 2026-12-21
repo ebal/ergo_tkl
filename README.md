@@ -2,9 +2,9 @@
 
 Ergo TKL v7 is a home-made ergonomic tenkeyless (80%, 88-key) mechanical keyboard
 in the style of the [Microsoft Natural](https://en.wikipedia.org/wiki/Microsoft_Natural_keyboard):
-two halves turned outwards into a V (about 17° per half) and tented. The halves
+two halves turned outwards into a V (11° per half) and tented. The halves
 are separate pieces joined by a short cable. Their stepped inner edges fit
-together and hold with magnets, so the keyboard also works in one piece. It uses
+together and hold with magnets and alignment nubs, so the keyboard also works in one piece. It uses
 Cherry MX RGB Brown switches in hot-swap sockets, per-key backlight and an
 RP2040 running [QMK](https://qmk.fm/)/[Vial](https://get.vial.today/).
 This repository holds the Python scripts that compute the key geometry and
@@ -21,7 +21,7 @@ from it.
 > [beginner's build guide](docs/BUILD_GUIDE.md): no electronics or
 > programming needed.
 
-![Ergo TKL v7 layout: 17.1° per half, 34° total, with palm rests](docs/images/tkl_layout_v7_wide.png)
+![Ergo TKL v7 layout: 11° per half, 22° total, with palm rests](docs/images/tkl_layout_v7_wide.png)
 
 | Apart | In one piece |
 | --- | --- |
@@ -30,7 +30,8 @@ from it.
 ### Concept image
 
 This picture shows the idea, not a finished keyboard: none has been built yet, and
-small details such as the corners and the cables differ from the design files.
+details differ from the design files: the angle, the bottom row, the right Shift and the
+position of the arrows are from an earlier version.
 
 ![Concept image: the two halves apart on a desk, joined by the link cable](docs/images/split_keyboard_v7.jpeg)
 
@@ -40,11 +41,14 @@ small details such as the corners and the cables differ from the design files.
 
 - QWERTY TKL, 88 keys.
 - Left half (40 keys): Esc, F1–F6, a column with Home, PgUp, PgDn, End, and the
-  keys up to `5`, `T`, `G`, `B`. Bottom row: Ctrl 1.25U, Fn 1U, Alt 1.25U, Win 1.25U,
-  Space 2U.
+  keys up to `5`, `T`, `G`, `B`. Bottom row: Ctrl, Fn, Alt and Win, 1.25U each,
+  and a 2.25U Space.
 - Right half (48 keys): F7–F12, PrSc, ScLk, Pause, the keys from `6`, `Y`, `H`, `N`,
-  Del and Ins, and the arrows. Bottom row: Space 2U, Menu 1U, Alt 1.25U, Ctrl 1.25U.
-  Right Shift is 1.75U.
+  Del and Ins, and the arrows. Bottom row: a 2.75U Space, then Menu, Alt
+  and Ctrl, 1.25U each. Right Shift is 2.75U.
+- Keycaps: a standard TKL set plus a 2.25U and a 2.75U Space, the pair that Alice and
+  split-space kits have. The set's seven 1.25U modifiers fill the bottom row (Fn takes
+  the spare Win or Fn key).
 - Fn (or Pause held down) opens the second layer: backlight, firmware update mode,
   and the swap of the left Alt and Win keys for Windows or Mac order. See the
   [firmware readme](firmware/ergo_tkl/readme.md).
@@ -52,18 +56,19 @@ small details such as the corners and the cables differ from the design files.
 ### Geometry
 
 All geometry lives in [`scripts/geom.py`](scripts/geom.py): the keys, the split line,
-the outlines of the boards and cases, the feet, magnets and connectors.
+the outlines of the boards and cases, the magnets, alignment nubs and connectors.
 
 - Both halves share one grid, the one of the joined keyboard, with a 19.05 mm key
-  pitch. The rows are level in the files. The angle of each half (17.1° in the
+  pitch. The rows are level in the files. The angle of each half (11° in the
   reference position) is set on the desk.
 - The split line runs in square steps between `5`|`6`, `T`|`Y`, `G`|`H`, `B`|`N` and the
-  two Space keys. The case ends 3.5 mm beyond the inner keys, so the joined
-  halves have 7 mm between them, with 0.15 mm of play per half.
+  two Space keys. The case ends 3.5 mm beyond the inner keys on the left half and 5 mm
+  on the right one, so the joined halves have 8.5 mm between them, with 0.15 mm of play
+  per half.
 - The case is 14.5 mm deep behind the F-row (for the USB-C receptacles) and 13 mm
-  in front of the bottom row (for the feet).
-- Boards: 165.6 × 138.3 mm left, 199.0 × 138.3 mm right. Cases: 176 × 151 mm and
-  209 × 151 mm.
+  in front of the bottom row (for the corner magnets).
+- Boards: 165.6 × 138.3 mm left, 219.5 × 138.3 mm right. Cases: 176 × 151 mm and
+  230 × 151 mm.
 
 ### Hardware
 
@@ -79,7 +84,7 @@ the outlines of the boards and cases, the feet, magnets and connectors.
 | Diodes | 1N4148W |
 | PCBs | One board per half, four layers: signal, GND plane, signal, signal (all parts on the back) |
 | Plate | FR4, aluminium or steel |
-| Case | 3D printed, one per half, stepped inner edges with magnets, M6 threaded feet for any tent angle, bolted palm rests with a tray for a cushion, 1.5 mm plate screwed to the walls |
+| Case | 3D printed, one per half, stepped inner edges with magnets and alignment nubs, snap-on magnetic tent wedges (6°, 8°, 10°), bolted palm rests with a tray for a cushion, 1.5 mm plate screwed to the walls |
 
 ### PCB footprints
 
@@ -102,9 +107,10 @@ one side only. Measured from the switch centre in front view:
 | LED pads (B.Cu), 1 = K, 2 = A | ±1.95, +5.08 | 1.2 × 1.6 |
 | Diode pads (B.Cu), 1 = K, 2 = A | ±1.65, +7.4 | 0.9 × 1.2 |
 
-The diodes of `6`, `H` and `B` sit 3 mm further from the inner edge. The right Space has
-no small stabiliser hole on its inner side, because it would break out of the board
-edge: use plate-mount stabilisers, which do not need it.
+The diodes of `6`, `H` and `B` sit 3 mm further from the inner edge. All six long
+keys (Backspace, Enter, both Shifts, both Spaces) have all four stabiliser holes, and the
+back of the board is free round them (3 mm radius at the screw holes), so both
+plate-mount and screw-in PCB-mount stabilisers fit. All six take the 2U size.
 
 The switches follow the Cherry datasheet orientation: pins to the north, LED
 window to the south. Set `SWITCH_FLIP = True` in `gen_kicad.py` to turn them all
@@ -307,37 +313,26 @@ outputs. The columns use mostly every other output, again for the tracks: CS14, 
 the PCB outline and parts. Each half has its own case, palm rest and plate.
 
 - **Case:** the PCB sits in a pocket 0.5 mm larger than its outline, on a post
-  under almost every key (37 left, 47 right; the other keys have no room
+  under almost every key (37 left, 46 right; the other keys have no room
   between their back-side parts). The posts carry the hot-swap sockets when you
   press switches in. The plate covers the whole case and is screwed to the wall
   tops. Plate top to PCB top is 5.0 mm, as the MX spec asks.
-  The case is 14.6 mm tall at the plate top before the feet.
+  The case is 14.6 mm tall at the plate top.
 - **Joining:** the inner walls follow the steps between the keys. Three 6 × 2 mm disc
   magnets per half sit in pockets in these walls. Glue them in with opposite poles
-  facing each other. The halves join only when both lie flat, without tent legs; put
-  stick-on rubber feet under the cases.
+  facing each other. Two cone-shaped nubs on
+  the left wall sit in recesses of the right wall, so the halves cannot slide up, down or
+  along the split. The halves join only when both lie flat, without the wedges.
 - **Palm rests:** a tray with a 3 mm rim, for a cushion you glue in.
-- **Feet:** each half stands on four M6 threaded feet at its corners and each
-  palm rest adds two. Each half tents about the line through its two outer feet,
-  which stay short. `out/case/feet.csv` lists how much longer every other foot
-  must be for 0–15°: at 10° the inner feet are about 25–27 mm longer on the left
-  half and 32–35 mm on the right. Leave at least 3 mm of the outer feet showing:
-  the foot bosses reach 6.5 mm past the tent line and drop 1.7 mm at 15°. Use M6
-  screws or threaded rod with lock nuts, or levelling feet. A foot needs about
-  12 mm in the insert, so the screw length is 12 mm + your outer foot length +
-  the `feet.csv` value (about 52 mm for the right inner back foot at 10°).
-- **Tent legs:** once you know your angle, print a set of legs for it instead
-  of long screws: `tent_legs_<half>_<deg>deg.stl` (6°, 8° and 10° by default,
-  others with `--tent`). Each is an 18 mm-wide column under one M6 insert, with its
-  bottom cut at the tent angle so it stands flat on the desk, held by an M6
-  button-head screw (ISO 7380) from below in a counterbore. A nub on its top
-  goes into a 3.4 mm pin hole next to the insert, so the leg cannot turn. The
-  outer legs are 8 mm; at 10° the right inner legs are 40–43 mm.
-  `tent_legs.csv` lists every leg's length, screw and counterbore depth. The
-  dots on a leg's top face say where it goes: 1 outer back, 2 outer front,
-  3 inner back, 4 inner front, 5 and 6 under the palm rest (5 nearer the outer
-  edge). `feet.csv` numbers the palm rest feet the same way: palm rest 1 is
-  the one nearer the outer edge.
+- **Tent wedges:** each half snaps onto a printed frame, without tools:
+  `tent_wedge_<half>_<deg>deg.stl` (6°, 8° and 10° by default, others with `--tent`). Six
+  6 × 2 mm magnets in the underside of each half (four at the case corners, two at the
+  front of the palm rest) face six in the top of its wedge; two nubs on the wedge fit into
+  3.4 mm holes and take the sideways load. The bottom of the wedge is cut at the tent
+  angle, so it stands flat on the desk. It is 4 mm high at the outer edge; at 10° it is
+  29–31 mm high under the left inner corners and 40–42 mm under the right ones. One, two
+  or three dots on the back of the frame mark 6°, 8° and 10°. `tent_wedges.csv` lists
+  sizes and heights. Glue the wedge magnets so that they attract the ones in the case.
 - **Openings:** a USB-C slot for the computer cable in the back wall of the right
   case (between F9 and F10), a USB-C slot for the link cable in the back wall of each case, near the
   inner corner, and a
@@ -353,20 +348,17 @@ Fasteners for the whole keyboard:
 
 | Part | Qty | Where |
 | --- | --- | --- |
-| M2 heat-set insert (3.2 mm hole, 4 mm long) and M2 × 5 screw | 15 | plate to wall tops (7 left, 8 right) |
+| M2 heat-set insert (3.2 mm hole, 4 mm long) and M2 × 5 screw | 16 | plate to wall tops (7 left, 9 right) |
 | M3 heat-set insert (4.0 mm hole, up to 5.7 mm long) and M3 × 6 button-head screw | 4 | in the underside of the case front wall; the screws go up through the palm rest tongues |
-| M6 heat-set insert (8.0 mm hole, 12.7 mm long) | 12 | feet: 4 per case, 2 per palm rest |
-| M6 foot (screw or threaded rod with lock nut and rubber cap, or levelling foot) | 12 | see `feet.csv` for the lengths |
-| or: printed tent legs and M6 button-head screws (ISO 7380, 12–45 mm) | 12 | see `tent_legs.csv` for the screw per leg |
-| Disc magnet 6 × 2 mm, neodymium | 6 | inner walls, 3 per half |
-| Wrist cushion, cut to about 131 × 69 and 160 × 69 mm | 2 | palm rest trays |
+| Disc magnet 6 × 2 mm, neodymium | 18 + 12 per set of wedges | inner walls (3 per half), case and palm rest undersides (6 per half), wedge tops (6 per wedge) |
+| Thin stick-on rubber pad | 8 + 12 per set of wedges | under the cases and palm rests (inside the wedge frame), under the wedges |
+| Wrist cushion, cut to about 131 × 69 and 180 × 69 mm | 2 | palm rest trays |
 | USB-C to USB-C cable (USB 2.0 is enough), short | 1 | link between the halves |
 
 Print the cases and palm rests flat side down, without supports. PETG or PLA,
-0.2 mm layers, 3–4 walls, 15–20% infill. The right case is 209 × 151 mm, so it
-fits a 220 × 220 mm bed. Print the tent legs as they come in the STL, standing
-on their angled bottom (the face that goes on the desk), without supports; add
-a thin rubber pad under each if they slide.
+0.2 mm layers, 3–4 walls, 15–20% infill. The right case is 230 × 151 mm and
+the right wedge up to 233 × 223 mm, so use a 256 × 256 mm bed. Print the wedges as they
+come in the STL, standing on the face that goes on the desk, without supports.
 
 Assembly, per half:
 
@@ -375,8 +367,7 @@ Assembly, per half:
 3. Screw the plate to the wall tops, then press the switches through the plate
    into the sockets.
 4. Slide the palm rest tongues under the case front and fix them from below.
-5. Screw in the feet and set them from `feet.csv` for the tent you want, or
-   screw on the printed tent legs, nub into its pin hole.
+5. Put each half on its wedge, or push the halves together flat.
 6. Join the halves with the link cable (J3 left to J2 right) and plug the right
    half into the computer.
 
@@ -410,8 +401,8 @@ Assembly, per half:
 │   ├── bom.csv                             # bill of materials with LCSC numbers
 │   ├── jlc_bom_*.csv, jlc_cpl_*.csv        # JLCPCB assembly BOM and pick-and-place, per board
 │   ├── case/                               # case_*.stl, palm_rest_*.stl, plate_*.dxf,
-│   │                                       # assembly.step, feet.csv, case_preview.png,
-│   │                                       # tent_legs_*_<deg>deg.stl, tent_legs.csv
+│   │                                       # assembly.step, case_preview.png,
+│   │                                       # tent_wedge_*_<deg>deg.stl, tent_wedges.csv
 │   └── ergo_tkl_v7_mockup_A4.pdf           # paper mockup
 ├── firmware/ergo_tkl/     # QMK keyboard folder (keyboards/ergo_tkl)
 │   ├── keyboard.json      # data-driven keyboard definition (generated)
@@ -592,8 +583,8 @@ for h in left right; do
 done
 ```
 
-The right board also got five short GND tracks at the end. Both `_final` boards have 0
-violations and 0 unconnected items.
+The right board needed a locked escape pattern at U4 and both got a few GND touch-ups at
+the end. Both `_final` boards have 0 violations and 0 unconnected items.
 [docs/hand_routing.md](docs/hand_routing.md) has the details and how to fix things by
 hand. The project files offer 0.127 and 0.15 mm track widths for the chip pins.
 
@@ -719,18 +710,18 @@ Expected output:
 
 ```
 case L: posts 37, plate screws 7
-case R: posts 47, plate screws 8
+case R: posts 46, plate screws 9
 plate left: 271 DXF entities
-plate right: 340 DXF entities
+plate right: 385 DXF entities
 USB-C slots: left J3, right J1 J2
 case_left: 176 x 151 mm
-case_right: 209 x 151 mm
+case_right: 230 x 151 mm
 palm_rest_left: 137 x 81 mm
-palm_rest_right: 166 x 81 mm
+palm_rest_right: 186 x 81 mm
 ```
 
-It also prints the leg lengths per tent angle (`tent legs right 10 deg: 1 8 mm,
-2 8 mm, 3 43 mm, ...`); `--tent 7 9` prints legs for other angles.
+It also prints the size of each wedge (`tent wedge right 10 deg: 233 x 223 x 43 mm,
+128 cm3`); `--tent 7 9` makes wedges for other angles (up to 15°; the bed limit still applies).
 
 This reads both board files and `out/keys_kicad.csv` and writes the files in
 `out/case/`; it takes about 45 seconds. Each STL is turned to lie flat at the
@@ -738,8 +729,9 @@ origin, ready for the slicer. `assembly.step` has every part with the PCBs, the
 right half moved 20 mm to the right, to check in a CAD viewer. The script stops
 if a part is not a single valid solid, if a part hits the PCB or another part,
 if a USB-C mouth is not at its board edge, if a part does not fit a 256 mm
-bed, if the joined halves touch or leave the wrong gap, if the magnets do not face each other, or if a tent leg misses its pin hole, does not stand flat in the desk plane
-of its half, or leaves the tented case less than 1 mm above the desk. Change the sizes in the parameter block at the top of the script.
+bed, if the joined halves touch or leave the wrong gap, if the magnets or
+nubs do not face each other, if the nubs jam or let the halves slip, if a wedge hits the
+case or does not stand flat, or if the tented case is less than 1 mm above the desk. Change the sizes in the parameter block at the top of the script.
 
 ### Print the paper mockup
 
@@ -750,7 +742,7 @@ python3 scripts/make_mockup.py out/ergo_tkl_v7_mockup_A4.pdf
 Print both pages at 100% (no fit-to-page) and check the 100 mm scale bar. Each page
 holds one half. Cut along the dashed, stepped line only. Push the cut edges together
 to try the joined keyboard, or turn each sheet until its desk line is parallel to
-the desk edge for the 17.1° position.
+the desk edge for the 11° position.
 
 ### Use the geometry in your own script
 
@@ -775,17 +767,16 @@ moved `HALF_GAP` (40 mm) to the right.
    ([docs/hand_routing.md](docs/hand_routing.md), "Finish and check") and check
    the part rotations in JLCPCB's placement preview.
 3. Print one case half, check the fit of the PCB, the plate and both USB-C
-   plugs, then print the rest. Find your tent angle with adjustable feet, then
-   print the tent legs for it.
+   plugs, then print the rest. Try the 6°, 8° and 10° wedges and keep the one
+   that suits you.
 4. Place one combined order for PCBs and parts from EU sources.
 
 ### Open questions
 
 - USB 2.0 gives 500 mA, so limit the LED current in the driver and add a
   resettable fuse.
-- Two 2U Space keys and a 1.75U right Shift: check the keycap set before buying.
-- The 34° total splay is large. The tent angle (6–10°) still needs testing on the
-  mockup.
+- The splay (11° per half) and the tent angle (6–10°) still need testing on the mockup.
+- The hold of the 6 × 2 mm magnets on the wedges and the fit of the nubs need a test print.
 - I2C over the link cable: 100 kHz by default; 400 kHz should work up to about
   1 m, check it with your cable before raising the clock.
 

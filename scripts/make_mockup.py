@@ -109,7 +109,7 @@ def main():
     for g in "LR":
         draw_page(c, g)
     c.save()
-    print("saved", out, "- keys:", len(geom.K), "- gap between the inner keys when joined: %.1f mm" % (2 * geom.INNER))
+    print("saved", out, "- keys:", len(geom.K), "- gap between the inner keys when joined: %.1f mm" % sum(geom.INNER.values()))
 
 
 if __name__ == "__main__":
